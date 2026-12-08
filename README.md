@@ -109,6 +109,19 @@ python -m waterkg_retrieval search "Which studies removed both nitrate and phosp
 A previously saved query plan can be replayed without API calls using `--plan plan.json`.
 See the [retrieval documentation](retrieval/README.md) for API configuration and plan replay.
 
+### Update WaterKG with new literature
+
+1. Collect new water-treatment abstracts and check their DOIs against the existing `papers`
+   table to avoid adding duplicate records. Use WaterBERT-NER to extract mentions and
+   WaterBERT-RE to classify marked entity pairs.
+2. Link extracted entities to existing canonical IDs using the entity and alias tables. Assign
+   IDs and taxonomy categories to new entities as applicable. Add the new papers, mentions,
+   entity–paper links and relation evidence, then recompute affected edge counts using the
+   [WaterKG schema](graph/README.md).
+3. To search the updated graph with WaterKERS, encode the new titles and abstracts using the
+   same BGE model, update the vector-to-paper row mapping, and run the `build` command above on
+   the updated Parquet tables with a new SQLite output path.
+
 ## Repository layout
 
 ```
